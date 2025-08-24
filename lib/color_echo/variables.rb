@@ -42,7 +42,7 @@ module CE
     @@task = lambda do |*arg|
         # get function name that was called
         if RUBY_VERSION >= "2.3.0"
-            called = caller_locations(1).first.label
+            called = caller_locations(1).first.label.sub(/.+#/, '')
         else
             called = caller_locations(2).first.label
         end
